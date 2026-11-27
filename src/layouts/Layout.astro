@@ -1,0 +1,153 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content="Naufal Nujaimin, ML Engineer and AI Researcher. Master's student in Information Sciences at Tohoku University building AI and machine learning systems, with a background in full-stack development."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101010" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://nfl-nujaimin.github.io/" />
+
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    <meta property="og:title" content="Naufal Nujaimin | ML Engineer & AI Researcher" />
+    <meta
+      property="og:description"
+      content="Master's in Information Sciences at Tohoku University (東北大学). ML Engineer & AI Researcher, Full-Stack Developer."
+    />
+    <meta property="og:image" content="https://nfl-nujaimin.github.io/og.image.png" />
+    <meta property="og:url" content="https://nfl-nujaimin.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Naufal Nujaimin" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Naufal Nujaimin",
+        "alternateName": "Naufal bin Nujaimin",
+        "url": "https://nfl-nujaimin.github.io/",
+        "image": "https://nfl-nujaimin.github.io/og.image.png",
+        "email": "mailto:naufal.bin.nujaimin.r1@dc.tohoku.ac.jp",
+        "sameAs": [
+          "https://github.com/NFL-Nujaimin",
+          "https://www.linkedin.com/in/naufalnujaimin/"
+        ],
+        "jobTitle": "ML Engineer & AI Researcher",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Tohoku University" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universiti Tenaga Nasional" },
+        "description": "Master's student in Information Sciences at Tohoku University building AI and machine learning systems."
+      }
+    </script>
+  </head>
+  <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @font-face {
+    font-family: "Montserrat Variable";
+    src: url("/fonts/montserrat-latin-wght-normal.woff2")
+      format("woff2-variations");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --background: #101010;
+    --component-bg: #141414e6;
+    --container: #101010;
+    --line: #2a2a2a;
+    --pink: #a476ff;
+    --sec: #a476ff;
+    --white: #dfdfdf;
+    --white-icon: #f3f3f398;
+    --white-icon-tr: #f3f3f310;
+  }
+
+  * {
+    font-family:
+      "Montserrat Variable",
+      -apple-system,
+      system-ui,
+      sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
+
+  *::selection {
+    background-color: var(--sec);
+    color: var(--background);
+  }
+
+  /* Scrollbar styles */
+
+  ::-webkit-scrollbar {
+    width: 15px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--container);
+    border-radius: 30px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--background);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--pink);
+  }
+
+  /* Scrollbar styles for Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--container);
+  }
+</style>
+
+<style is:global>
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--sec);
+    outline-offset: 3px;
+  }
+</style>

@@ -1,0 +1,3 @@
+# robots.txt — https://nfl-nujaimin.github.io
+User-agent: *
+Allow: /

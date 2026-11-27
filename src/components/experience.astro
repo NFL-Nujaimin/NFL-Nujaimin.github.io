@@ -1,0 +1,244 @@
+---
+import { experience } from "../data/profile";
+---
+
+<section
+  id="experience"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Where I've worked</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Experience</h3>
+
+    <div class="xp">
+      <div class="xp-tabs-wrap">
+        <div class="xp-tabs" role="tablist" aria-label="Companies">
+          {
+            experience.map((job, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${job.id}`}
+                aria-controls={`panel-${job.id}`}
+                aria-selected={i === 0 ? "true" : "false"}
+                tabindex={i === 0 ? 0 : -1}
+                class="xp-tab"
+                data-index={i}
+              >
+                {job.company}
+              </button>
+            ))
+          }
+          <span class="xp-indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="xp-panels">
+        {
+          experience.map((job, i) => (
+            <article
+              role="tabpanel"
+              id={`panel-${job.id}`}
+              aria-labelledby={`tab-${job.id}`}
+              class:list={["xp-panel", { "is-active": i === 0 }]}
+              hidden={i !== 0}
+              tabindex="0"
+            >
+              <h4 class="text-2xl md:text-3xl font-semibold leading-tight">
+                {job.role}{" "}
+                <span class="text-[var(--sec)]">@ {job.company}</span>
+              </h4>
+              <p class="mt-2 text-sm md:text-base text-[var(--white-icon)]">
+                {job.dates} · {job.location}
+              </p>
+              <ul class="mt-6 space-y-4">
+                {job.bullets.map((b, j) => (
+                  <li class="xp-bullet" style={`--d:${j * 60 + 80}ms`}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      class="size-5 shrink-0 mt-[2px] text-[var(--sec)]"
+                      aria-hidden="true"
+                    >
+                      <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" />
+                    </svg>
+                    <span class="text-[var(--white-icon)] md:text-lg leading-relaxed">
+                      {b}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .xp {
+    background: #1414149c;
+    border: 1px solid var(--white-icon-tr);
+    border-radius: 1.5rem;
+    padding: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .xp {
+      padding: 2rem 2.25rem 2.5rem;
+    }
+  }
+
+  /* Tab row: scrolls sideways on phones instead of wrapping */
+  .xp-tabs-wrap {
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -0.25rem 1.75rem;
+    padding: 0 0.25rem;
+    border-bottom: 1px solid var(--white-icon-tr);
+  }
+  .xp-tabs-wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .xp-tabs {
+    position: relative;
+    display: flex;
+    gap: 0.25rem;
+    width: max-content;
+    min-width: 100%;
+  }
+  .xp-tab {
+    position: relative;
+    padding: 0.75rem 1rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--white-icon);
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    border-radius: 0.75rem 0.75rem 0 0;
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.1s ease-out;
+  }
+  .xp-tab:hover {
+    color: var(--white);
+    background: var(--white-icon-tr);
+  }
+  .xp-tab:active {
+    transform: scale(0.97);
+  }
+  .xp-tab[aria-selected="true"] {
+    color: var(--white);
+  }
+
+  /* Sliding underline that follows the selected tab */
+  .xp-indicator {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    width: 0;
+    border-radius: 2px;
+    background: var(--sec);
+    box-shadow: 0 0 12px #a476ff99;
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .xp-panels {
+    display: grid;
+  }
+  .xp-panel {
+    grid-area: 1 / 1;
+    outline: none;
+  }
+  .xp-panel.is-active {
+    animation: xp-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .xp-bullet {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .xp-panel.is-active .xp-bullet {
+    animation: xp-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d);
+  }
+  @keyframes xp-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("#experience .xp-tab")
+  );
+  const indicator = document.querySelector<HTMLElement>(
+    "#experience .xp-indicator"
+  );
+  const panels = tabs.map((t) =>
+    document.getElementById(t.getAttribute("aria-controls") || "")
+  );
+  let current = 0;
+
+  function moveIndicator(i: number) {
+    const tab = tabs[i];
+    if (!indicator || !tab) return;
+    indicator.style.width = `${tab.offsetWidth}px`;
+    indicator.style.transform = `translateX(${tab.offsetLeft}px)`;
+  }
+
+  function select(i: number, focus = false) {
+    if (i === current) return;
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      const p = panels[j];
+      if (!p) return;
+      p.hidden = !on;
+      p.classList.toggle("is-active", on);
+    });
+    current = i;
+    moveIndicator(i);
+    tabs[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (focus) tabs[i].focus();
+  }
+
+  tabs.forEach((t, i) => {
+    // Respond on press, not release
+    t.addEventListener("pointerdown", (e) => {
+      if (e.button === 0) select(i);
+    });
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", (e) => {
+      const last = tabs.length - 1;
+      let next = -1;
+      if (e.key === "ArrowRight") next = current === last ? 0 : current + 1;
+      if (e.key === "ArrowLeft") next = current === 0 ? last : current - 1;
+      if (e.key === "Home") next = 0;
+      if (e.key === "End") next = last;
+      if (next >= 0) {
+        e.preventDefault();
+        select(next, true);
+      }
+    });
+  });
+
+  moveIndicator(0);
+  window.addEventListener("resize", () => moveIndicator(current), {
+    passive: true,
+  });
+  document.fonts?.ready.then(() => moveIndicator(current));
+</script>

@@ -1,0 +1,10 @@
+# Naufal Nujaimin
+
+> Personal portfolio of Naufal Nujaimin, ML Engineer & AI Researcher and Full-Stack Developer.
+> Master's student in Information Sciences at Tohoku University (東北大学), Sendai, Japan.
+
+- Experience: Tohoku University (graduate researcher), Willowglen (web developer), IntelliLabs AI (freelance software engineer), NXP Semiconductors (intern)
+- Focus: AI research (federated learning, explainable AI), machine learning (computer vision, NLP), full-stack development (Vue.js, TypeScript, React)
+- Contact: naufal.bin.nujaimin.r1@dc.tohoku.ac.jp
+- GitHub: https://github.com/NFL-Nujaimin
+- LinkedIn: https://www.linkedin.com/in/naufalnujaimin/

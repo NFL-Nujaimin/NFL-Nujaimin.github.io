@@ -1,0 +1,101 @@
+---
+import { profile } from "../data/profile";
+---
+
+<section id="contact" class="w-full py-12 border-t border-[#ffffff10]">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Let's talk</h2>
+    <h3 class="text-4xl md:text-5xl font-medium text-[var(--white)] mb-6">
+      Contact
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="text-[var(--white-icon)]">
+        <p class="mb-4">
+          Open to conversations about AI and machine learning internships,
+          part-time roles and research collaboration. The fastest way to reach
+          me is email.
+        </p>
+        <div class="flex items-center gap-2">
+          <span>Location:</span>
+          <span class="text-[var(--white)]">{profile.location}</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-3 bg-[#1414149c] border border-[var(--white-icon-tr)] rounded-lg"
+        >
+          <a
+            id="contact-email"
+            href={`mailto:${profile.email}`}
+            class="flex-grow min-w-0 break-all text-[var(--white)] hover:text-[var(--sec)] transition-colors"
+            >{profile.email}</a
+          >
+          <button
+            id="copy-email"
+            type="button"
+            data-email={profile.email}
+            class="shrink-0 px-4 py-2 bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100 active:scale-[0.97]"
+          >
+            Copy
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener"
+            class="px-4 py-2 text-center bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100"
+            >LinkedIn</a
+          >
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener"
+            class="px-4 py-2 text-center bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100"
+            >GitHub</a
+          >
+          <a
+            href={profile.cv}
+            target="_blank"
+            rel="noopener"
+            class="px-4 py-2 text-center bg-[var(--white-icon-tr)] text-[var(--white)] rounded-lg opacity-60 transition-opacity border border-[var(--white-icon-tr)] hover:opacity-100"
+            >Download CV</a
+          >
+        </div>
+        <p
+          id="copy-status"
+          class="text-sm text-[var(--white-icon)] min-h-[1.25rem]"
+          aria-live="polite"
+        >
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const btn = document.getElementById("copy-email");
+  const status = document.getElementById("copy-status");
+  btn?.addEventListener("click", async () => {
+    const email = btn.dataset.email || "";
+    try {
+      await navigator.clipboard.writeText(email);
+      btn.textContent = "Copied";
+      if (status) status.textContent = "Email address copied to clipboard.";
+    } catch {
+      const link = document.getElementById("contact-email");
+      if (link) {
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+      if (status) status.textContent = "Email selected. Press Ctrl+C to copy.";
+    }
+    setTimeout(() => {
+      btn.textContent = "Copy";
+    }, 1800);
+  });
+</script>

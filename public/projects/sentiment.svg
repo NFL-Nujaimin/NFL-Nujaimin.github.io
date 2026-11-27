@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+<defs>
+<radialGradient id="g" cx="40%" cy="20%" r="80%"><stop offset="0" stop-color="#a476ff" stop-opacity=".45"/><stop offset=".55" stop-color="#5e4491" stop-opacity=".12"/><stop offset="1" stop-color="#101010" stop-opacity="0"/></radialGradient>
+<pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#a476ff"/><stop offset="1" stop-color="#eee5ff"/></linearGradient>
+</defs>
+<rect width="600" height="400" fill="#141414"/>
+<rect width="600" height="400" fill="url(#p)"/>
+<rect width="600" height="400" fill="url(#g)"/>
+<g font-family="ui-monospace,Menlo,monospace" font-size="13">
+<rect x="70" y="110" width="250" height="56" rx="18" fill="#ffffff" fill-opacity=".06" stroke="#a476ff" stroke-opacity=".6"/>
+<text x="92" y="144" fill="#dfdfdf">"Great food, fast service"</text>
+<rect x="130" y="182" width="250" height="56" rx="18" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".15"/>
+<text x="152" y="216" fill="#f3f3f398">"Okay, a bit pricey"</text>
+<rect x="90" y="254" width="250" height="56" rx="18" fill="#ffffff" fill-opacity=".04" stroke="#ffffff" stroke-opacity=".15"/>
+<text x="112" y="288" fill="#f3f3f398">"Waited 40 minutes..."</text>
+<g transform="translate(420 110)">
+<text x="0" y="0" fill="#f3f3f398">POS</text><rect x="44" y="-12" width="110" height="14" rx="7" fill="url(#l)"/>
+<text x="0" y="40" fill="#f3f3f398">NEU</text><rect x="44" y="28" width="60" height="14" rx="7" fill="#a476ff" fill-opacity=".5"/>
+<text x="0" y="80" fill="#f3f3f398">NEG</text><rect x="44" y="68" width="34" height="14" rx="7" fill="#a476ff" fill-opacity=".25"/>
+</g></g>
+<text x="36" y="52" fill="#a476ff" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14" letter-spacing="2">NLP · SENTIMENT</text>
+</svg>

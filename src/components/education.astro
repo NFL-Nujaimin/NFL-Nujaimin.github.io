@@ -1,0 +1,56 @@
+---
+import { education, awards } from "../data/profile";
+---
+
+<section
+  id="education"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Background</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Education</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        education.map((e) => (
+          <article class="bg-[#1414149c] border border-[var(--white-icon-tr)] rounded-2xl p-6 flex flex-col gap-3 transition-colors duration-300 hover:border-[#a476ff55]">
+            <div class="flex items-center gap-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6 shrink-0 text-[var(--sec)]" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+              <span class="text-sm text-[var(--white-icon)]">{e.dates}</span>
+            </div>
+            <h4 class="text-xl md:text-2xl font-semibold leading-snug">{e.degree}</h4>
+            <p class="text-[var(--white)]">{e.school}</p>
+            <p class="text-sm text-[var(--white-icon)] leading-relaxed">{e.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section
+  id="awards"
+  class="py-12 border-t border-[#ffffff10] text-[var(--white)]"
+>
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec">Recognition</h2>
+    <h3 class="text-4xl md:text-5xl font-medium mb-8">Awards</h3>
+
+    <div class="grid grid-cols-1 gap-6">
+      {
+        awards.map((a) => (
+          <article class="bg-[#1414149c] border border-[var(--white-icon-tr)] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <div class="size-16 shrink-0 rounded-2xl flex items-center justify-center border border-[var(--white-icon-tr)] bg-[#a476ff14]">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-8 text-[var(--sec)]" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            </div>
+            <div class="flex-grow min-w-0">
+              <h4 class="text-xl md:text-2xl font-semibold">{a.title}</h4>
+              <p class="text-sm text-[var(--sec)] mt-1">{a.org} · {a.date}</p>
+              <p class="text-[var(--white-icon)] mt-3 leading-relaxed">{a.description}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
