@@ -100,9 +100,27 @@ export interface Project {
   image: string;
   status: string;
   link?: string;
+  demo?: string;
 }
 
 export const projects: Project[] = [
+  {
+    title: "Explainable Pneumonia Classifier",
+    description:
+      "ResNet-18 chest X-ray classifier (test AUC 0.976) that tests its own explanations: a deletion-curve benchmark shows Grad-CAM is far more faithful than Integrated Gradients. Live demo on Hugging Face.",
+    image: "/projects/explainable-pneumonia.svg",
+    status: "Explainable AI · Medical Imaging",
+    link: "https://github.com/NFL-Nujaimin/explainable-pneumonia-classifier",
+    demo: "https://huggingface.co/spaces/NFL-Nujaimin/explainable-pneumonia-classifier",
+  },
+  {
+    title: "Federated Learning on MedMNIST",
+    description:
+      "FedAvg vs FedProx across 10 simulated hospitals on PathMNIST with Flower and PyTorch. Non-IID data cuts accuracy from 85.9% to 81.7%; FedProx recovers 1.3 points and halves the variance.",
+    image: "/projects/federated-learning.svg",
+    status: "Federated Learning · Medical Imaging",
+    link: "https://github.com/NFL-Nujaimin/federated-learning-medmnist",
+  },
   {
     title: "Ridership Forecasting",
     description:
@@ -118,21 +136,7 @@ export const projects: Project[] = [
     image: "/projects/sentiment.svg",
     status: "NLP",
     link: "https://github.com/NFL-Nujaimin/Sentiment-Analysis-of-IOI-Restaurant-Review",
-  },
-  {
-    title: "AI Project Manager",
-    description:
-      "Project and staff management system with a generative AI assistant. Won 1st place at ImagineHack 2024.",
-    image: "/projects/imaginehack.svg",
-    status: "Generative AI · Hackathon winner",
-  },
-  {
-    title: "ClinicConnect",
-    description:
-      "Flutter and Firebase app for clinic appointments and medical records, built as my final-year project.",
-    image: "/projects/clinicconnect.svg",
-    status: "Mobile · Healthcare",
-  },
+  }
 ];
 
 export const education = [
