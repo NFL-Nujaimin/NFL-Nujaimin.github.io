@@ -106,7 +106,7 @@ export const projects: Project[] = [
   {
     title: "Ridership Forecasting",
     description:
-      "Linear regression and neural network models forecasting public transport ridership in Selangor from Malaysian open data.",
+      "Linear regression and neural network models forecasting Klang Valley rail ridership (Rapid KL lines) from Malaysian open data.",
     image: "/projects/forecasting.svg",
     status: "Machine Learning",
     link: "https://github.com/NFL-Nujaimin/Forecasting-using-Machine-Learning-Algorithm",
