@@ -229,4 +229,4 @@ export const publications: Publication[] = [
 // Photos are resized and compressed at build time, so full-size phone photos are fine.
 // The section stays hidden on the live site until the folder has photos.
 export const albumIntro =
-  "Moments from programs, competitions, graduation and life in Japan.";
+  "Precious memories created in each footsteps";
