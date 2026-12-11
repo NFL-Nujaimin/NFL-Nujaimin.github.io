@@ -2,12 +2,14 @@ import { useRef, useEffect } from "react";
 
 const LetterGlitch = ({
   glitchColors = ["#5e4491", "#A476FF", "#241a38"],
+  lightColors = ["#c9b6ff", "#8f63f5", "#e6dcff"],
   glitchSpeed = 33,
   centerVignette = false,
   outerVignette = false,
   smooth = true,
 }: {
   glitchColors: string[];
+  lightColors?: string[];
   glitchSpeed: number;
   centerVignette: boolean;
   outerVignette: boolean;
@@ -98,8 +100,17 @@ const LetterGlitch = ({
     ];
   };
 
+  const palette = useRef<string[]>(glitchColors);
+  const pickPalette = () => {
+    const light =
+      typeof document !== "undefined" &&
+      document.documentElement.getAttribute("data-theme") === "light";
+    palette.current = light ? lightColors : glitchColors;
+  };
+
   const getRandomColor = () => {
-    return glitchColors[Math.floor(Math.random() * glitchColors.length)];
+    const p = palette.current;
+    return p[Math.floor(Math.random() * p.length)];
   };
 
   const hexToRgb = (hex: string) => {
@@ -254,8 +265,23 @@ const LetterGlitch = ({
     if (!canvas) return;
 
     context.current = canvas.getContext("2d");
+    pickPalette();
     resizeCanvas();
-    animate();
+
+    // Respect reduced motion: draw one still frame instead of animating
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) animate();
+
+    const onTheme = () => {
+      pickPalette();
+      letters.current.forEach((l) => {
+        l.color = getRandomColor();
+        l.targetColor = getRandomColor();
+        l.colorProgress = 1;
+      });
+      drawLetters();
+    };
+    window.addEventListener("themechange", onTheme);
 
     let resizeTimeout: ReturnType<typeof setTimeout>;
 
@@ -273,18 +299,25 @@ const LetterGlitch = ({
     return () => {
       cancelAnimationFrame(animationRef.current!);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("themechange", onTheme);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [glitchSpeed, smooth]);
 
   return (
-    <div className="relative w-full h-full bg-[#101010] overflow-hidden">
+    <div className="relative w-full h-full overflow-hidden">
       <canvas ref={canvasRef} className="block w-full h-full" />
       {outerVignette && (
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-[radial-gradient(circle,_rgba(16,16,16,0)_60%,_rgba(16,16,16,1)_100%)]"></div>
+        <div
+          className="absolute top-0 left-0 w-full h-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, transparent 60%, var(--background) 100%)" }}
+        ></div>
       )}
       {centerVignette && (
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none bg-[radial-gradient(circle,_rgba(0,0,0,0.8)_0%,_rgba(0,0,0,0)_60%)]"></div>
+        <div
+          className="absolute top-0 left-0 w-full h-full pointer-events-none"
+          style={{ background: "radial-gradient(circle, var(--background) 0%, transparent 60%)" }}
+        ></div>
       )}
     </div>
   );

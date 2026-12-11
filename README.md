@@ -35,6 +35,17 @@ Other places:
 | Page title and share metadata | `src/layouts/Layout.astro` |
 | Share preview image | `public/og.image.png` (1200×630) |
 
+## Album and publications
+
+- **Album:** put photos in `src/assets/album/<category>/`, named like `2024-11_UNITEN-convocation.jpg`. The folder name becomes a filter tab and the file name becomes the date and caption. See `src/assets/album/README.md`.
+- **Publications:** add entries to `publications` in `src/data/profile.ts`.
+
+Both sections stay hidden on the live site until they have content. `npm run dev` shows an example so you can see the layout.
+
+## Light and dark mode
+
+The site follows the visitor's system setting, and the button in the top-right corner switches it. Colours live as tokens at the top of `src/layouts/Layout.astro`.
+
 ## Run locally
 
 Requires Node.js 20 or newer.

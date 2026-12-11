@@ -3,8 +3,9 @@
 
 export const profile = {
   name: "Naufal Nujaimin",
-  greeting: "Hi, I'm Naufal",
-  title: ["ML Engineer &", "AI Researcher"],
+  greeting: "Hi, I'm",
+  role: "ML Engineer & AI Researcher",
+  affiliation: "Master's student in Information Sciences · Tohoku University (東北大学) · Sendai, Japan",
   headline:
     "Master's in Information Sciences | Tohoku University (東北大学) | ML Engineer & AI Researcher | Full-Stack Developer",
   location: "Sendai, Japan",
@@ -13,6 +14,31 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/naufalnujaimin/",
   // Put the PDF at public/Naufal_Nujaimin_CV.pdf
   cv: "/Naufal_Nujaimin_CV.pdf",
+};
+
+// "About me" card on the home section
+export const about = {
+  // Optional paragraph above the boxes. Leave empty to show only the boxes.
+  intro: [] as string[],
+  facts: [
+    {
+      label: "Now",
+      text: "Master's student at the Graduate School of Information Sciences, Tohoku University, in Professor Kuribayashi's Information Security Lab.",
+    },
+    {
+      label: "Research interests",
+      text: "Intersection of Explainable AI and Federated Learning for medical diagnosis system",
+      tags: ["Explainable AI", "Federated Learning", "Medical AI"],
+    },
+    {
+      label: "Background",
+      text: "B.CS Software Engineering (UNITEN). Most recently a Web Developer at Willowglen, building enterprise software with a focus on UI customization and proprietary protocol integration.",
+    },
+    {
+      label: "Open to",
+      text: "Internships and research collaborations in medical AI, in Japan, Malaysia or remotely.",
+    },
+  ] as { label: string; text: string; tags?: string[] }[],
 };
 
 export const techStack = [
@@ -163,3 +189,44 @@ export const awards = [
       "1st place with an AI-assisted project management system supporting UN Sustainable Development Goals 8, 9 and 12.",
   },
 ];
+
+// ── Publications ─────────────────────────────────────────────────────────────
+// The Publications section only appears on the live site once this list has
+// at least one entry. While it is empty, `npm run dev` shows an example entry
+// so you can see the layout. Your own name is highlighted automatically.
+export interface Publication {
+  title: string;
+  authors: string[];
+  venue: string; // e.g. "APSIPA ASC 2027"
+  year: number;
+  type: "Conference" | "Journal" | "Workshop" | "Preprint" | "Thesis";
+  status?: "Accepted" | "Under review" | "In press" | "Award"; // optional badge
+  links?: { label: string; url: string }[]; // e.g. PDF, Code, Slides, DOI
+}
+
+export const myNames = ["Naufal Nujaimin", "N. Nujaimin", "Naufal bin Nujaimin"];
+
+export const publications: Publication[] = [
+  // {
+  //   title: "Your paper title",
+  //   authors: ["Naufal Nujaimin", "Co-author Name", "Minoru Kuribayashi"],
+  //   venue: "APSIPA ASC 2027",
+  //   year: 2027,
+  //   type: "Conference",
+  //   status: "Accepted",
+  //   links: [
+  //     { label: "PDF", url: "https://..." },
+  //     { label: "Code", url: "https://github.com/NFL-Nujaimin/..." },
+  //   ],
+  // },
+];
+
+// ── Album ────────────────────────────────────────────────────────────────────
+// Drop photos into src/assets/album/<category>/ and they appear automatically.
+//   Folder name  = filter tab, e.g. "programs", "graduation", "life-in-japan"
+//   File name    = date + caption, e.g. "2024-06_ImagineHack-final-pitch.jpg"
+//                  shows as "ImagineHack final pitch · Jun 2024"
+// Photos are resized and compressed at build time, so full-size phone photos are fine.
+// The section stays hidden on the live site until the folder has photos.
+export const albumIntro =
+  "Moments from programs, competitions, graduation and life in Japan.";

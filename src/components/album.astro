@@ -1,0 +1,375 @@
+---
+import { getImage } from "astro:assets";
+import { albumIntro } from "../data/profile";
+
+// Every photo under src/assets/album/<category>/ is picked up automatically.
+const files = import.meta.glob<{ default: { src: string; width: number; height: number; format: string } }>(
+  "../assets/album/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
+  { eager: true }
+);
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const titleCase = (s: string) =>
+  s
+    .replace(/[-_]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .map((w, i) =>
+      i > 0 && /^(in|of|at|and|the|with|for|to|a|an)$/i.test(w)
+        ? w.toLowerCase()
+        : w.charAt(0).toUpperCase() + w.slice(1)
+    )
+    .join(" ");
+
+type Photo = {
+  thumb: string;
+  full: string;
+  width: number;
+  height: number;
+  category: string;
+  caption: string;
+  date: string;
+  sortKey: string;
+};
+
+const photos: Photo[] = await Promise.all(
+  Object.entries(files).map(async ([path, mod]) => {
+    const rel = path.split("/assets/album/")[1];
+    const parts = rel.split("/");
+    const category = parts.length > 1 ? titleCase(parts[0]) : "Moments";
+    const base = parts[parts.length - 1].replace(/\.[^.]+$/, "");
+    const m = base.match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?[ _-]*(.*)$/);
+    const year = m?.[1];
+    const month = m?.[2] ? Number(m[2]) : undefined;
+    const caption = titleCase(m ? m[4] : base);
+    const date = year ? (month ? `${MONTHS[month - 1]} ${year}` : year) : "";
+    const img = mod.default;
+    const thumb = await getImage({ src: img as any, width: 720, format: "webp", quality: 72 });
+    const full = await getImage({ src: img as any, width: 1800, format: "webp", quality: 82 });
+    return {
+      thumb: thumb.src,
+      full: full.src,
+      width: img.width,
+      height: img.height,
+      category,
+      caption,
+      date,
+      sortKey: `${year ?? "0000"}-${String(month ?? 0).padStart(2, "0")}-${base}`,
+    };
+  })
+);
+photos.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+const categories = [...new Set(photos.map((p) => p.category))];
+const INITIAL = 12;
+const showPlaceholder = photos.length === 0 && import.meta.env.DEV;
+---
+
+{
+  (photos.length > 0 || showPlaceholder) && (
+    <section id="album" class="py-12 border-t border-[var(--divider)] text-[var(--white)]">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-lg text-[var(--sec)] mb-2 shiny-sec w-fit">My journey</h2>
+        <h3 class="text-4xl md:text-5xl font-medium mb-3">Album</h3>
+        <p class="text-[var(--white-icon)] mb-8">{albumIntro}</p>
+
+        {showPlaceholder && (
+          <p class="text-sm px-4 py-3 rounded-xl border border-dashed border-[var(--sec)] text-[var(--white-icon)]">
+            No photos yet (this note only shows in <code>npm run dev</code>). Put photos in{" "}
+            <code>src/assets/album/&lt;category&gt;/</code>, for example{" "}
+            <code>src/assets/album/graduation/2024-11_UNITEN-convocation.jpg</code>.
+          </p>
+        )}
+
+        {categories.length > 1 && (
+          <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter photos">
+            <button type="button" class="album-chip is-active" data-filter="all">All</button>
+            {categories.map((c) => (
+              <button type="button" class="album-chip" data-filter={c}>{c}</button>
+            ))}
+          </div>
+        )}
+
+        <ul class="album-grid" id="album-grid">
+          {photos.map((p, i) => (
+            <li
+              class="album-item"
+              data-category={p.category}
+              data-index={i}
+              hidden={i >= INITIAL}
+              data-extra={i >= INITIAL ? "true" : undefined}
+            >
+              <button
+                type="button"
+                class="album-thumb"
+                data-full={p.full}
+                data-caption={[p.caption, p.date].filter(Boolean).join(" · ")}
+                aria-label={`Open photo: ${p.caption}`}
+              >
+                <img
+                  src={p.thumb}
+                  alt={p.caption}
+                  width={p.width}
+                  height={p.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="album-caption">
+                  <span class="font-medium">{p.caption}</span>
+                  {p.date && <span class="opacity-80">{p.date}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        {photos.length > INITIAL && (
+          <button
+            type="button"
+            id="album-more"
+            class="w-full mt-6 p-3 rounded-full border border-[var(--white-icon-tr)] bg-[var(--card)] text-[var(--white-icon)] hover:text-[var(--strong)] hover:bg-[var(--white-icon-tr)] transition-colors"
+          >
+            Show all {photos.length} photos
+          </button>
+        )}
+      </div>
+
+      <dialog id="album-lightbox" class="album-lightbox" aria-label="Photo viewer">
+        <div class="lb-inner">
+          <img id="lb-img" alt="" />
+          <p id="lb-caption" class="lb-caption"></p>
+          <button type="button" class="lb-btn lb-close" data-lb="close" aria-label="Close">✕</button>
+          <button type="button" class="lb-btn lb-prev" data-lb="prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="lb-btn lb-next" data-lb="next" aria-label="Next photo">›</button>
+        </div>
+      </dialog>
+    </section>
+  )
+}
+
+<style>
+  /* Masonry collage: photos keep their own shape */
+  .album-grid {
+    columns: 2;
+    column-gap: 0.75rem;
+    list-style: none;
+  }
+  @media (min-width: 768px) {
+    .album-grid {
+      columns: 3;
+      column-gap: 1rem;
+    }
+  }
+  .album-item {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .album-item {
+      margin-bottom: 1rem;
+    }
+  }
+  .album-thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--white-icon-tr);
+    border-radius: 1rem;
+    overflow: hidden;
+    background: var(--card);
+    cursor: zoom-in;
+  }
+  .album-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .album-thumb:hover img {
+    transform: scale(1.04);
+  }
+  .album-thumb:active {
+    transform: scale(0.98);
+  }
+  .album-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 2rem 0.9rem 0.75rem;
+    font-size: 0.8rem;
+    text-align: left;
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .album-thumb:hover .album-caption,
+  .album-thumb:focus-visible .album-caption {
+    opacity: 1;
+    transform: none;
+  }
+  @media (hover: none) {
+    .album-caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .album-chip {
+    font-size: 0.875rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--white-icon-tr);
+    background: var(--card);
+    color: var(--white-icon);
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  }
+  .album-chip:hover {
+    color: var(--strong);
+  }
+  .album-chip.is-active {
+    color: var(--background);
+    background: var(--sec);
+    border-color: var(--sec);
+  }
+
+  .album-lightbox {
+    max-width: min(92vw, 1200px);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    margin: auto;
+  }
+  .album-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+  }
+  .lb-inner {
+    position: relative;
+  }
+  #lb-img {
+    display: block;
+    max-width: min(92vw, 1200px);
+    max-height: 82vh;
+    margin: 0 auto;
+    border-radius: 0.75rem;
+  }
+  .lb-caption {
+    color: #eee;
+    text-align: center;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+  }
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 20, 20, 0.7);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lb-close {
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 1rem;
+  }
+  .lb-prev,
+  .lb-next {
+    top: calc(50% - 1.4rem);
+  }
+  .lb-prev {
+    left: 0.5rem;
+  }
+  .lb-next {
+    right: 0.5rem;
+  }
+</style>
+
+<script>
+  const grid = document.getElementById("album-grid");
+  if (grid) {
+    const items = Array.from(grid.querySelectorAll<HTMLLIElement>(".album-item"));
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>(".album-chip"));
+    const more = document.getElementById("album-more");
+    let filter = "all";
+    let expanded = false;
+
+    const apply = () => {
+      items.forEach((li) => {
+        const matches = filter === "all" || li.dataset.category === filter;
+        const hiddenByLimit = !expanded && filter === "all" && li.dataset.extra === "true";
+        li.hidden = !matches || hiddenByLimit;
+      });
+      if (more) more.hidden = expanded || filter !== "all";
+    };
+
+    chips.forEach((c) =>
+      c.addEventListener("click", () => {
+        filter = c.dataset.filter || "all";
+        chips.forEach((x) => x.classList.toggle("is-active", x === c));
+        apply();
+      })
+    );
+    more?.addEventListener("click", () => {
+      expanded = true;
+      apply();
+    });
+
+    // Lightbox
+    const dlg = document.getElementById("album-lightbox") as HTMLDialogElement | null;
+    const img = document.getElementById("lb-img") as HTMLImageElement | null;
+    const cap = document.getElementById("lb-caption");
+    let current = -1;
+    const visible = () => items.filter((li) => !li.hidden);
+
+    const show = (li: HTMLLIElement) => {
+      const b = li.querySelector<HTMLButtonElement>(".album-thumb");
+      if (!b || !img || !cap) return;
+      img.src = b.dataset.full || "";
+      img.alt = b.dataset.caption || "";
+      cap.textContent = b.dataset.caption || "";
+      current = visible().indexOf(li);
+    };
+    const step = (d: number) => {
+      const v = visible();
+      if (!v.length) return;
+      show(v[(current + d + v.length) % v.length]);
+    };
+
+    items.forEach((li) =>
+      li.querySelector(".album-thumb")?.addEventListener("click", () => {
+        show(li);
+        dlg?.showModal();
+      })
+    );
+    dlg?.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const action = t.closest<HTMLElement>("[data-lb]")?.dataset.lb;
+      if (action === "close" || t === dlg) dlg.close();
+      if (action === "prev") step(-1);
+      if (action === "next") step(1);
+    });
+    dlg?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+    // Swipe on phones
+    let x0 = 0;
+    dlg?.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    dlg?.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    });
+  }
+</script>

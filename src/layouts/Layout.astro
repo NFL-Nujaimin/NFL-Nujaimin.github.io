@@ -17,6 +17,19 @@ const { title } = Astro.props;
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#101010" />
+    <!-- Set the theme before the page paints, so there is no flash -->
+    <script is:inline>
+      (function () {
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "light" ? "#f6f5fa" : "#101010");
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://nfl-nujaimin.github.io/" />
 
@@ -79,16 +92,50 @@ const { title } = Astro.props;
     scroll-behavior: smooth;
   }
 
+  /* Dark theme (default) */
   :root {
     --background: #101010;
     --component-bg: #141414e6;
     --container: #101010;
     --line: #2a2a2a;
+    --divider: #ffffff10;
+    --card: #1414149c;
     --pink: #a476ff;
     --sec: #a476ff;
+    --sec-shine: #eee5ff;
+    --sec-soft: #a476ff14;
+    --dot: #a9ff5b;
     --white: #dfdfdf;
     --white-icon: #f3f3f398;
     --white-icon-tr: #f3f3f310;
+    --strong: #ffffff;
+    color-scheme: dark;
+  }
+
+  /* Light theme */
+  :root[data-theme="light"] {
+    --background: #f6f5fa;
+    --component-bg: #ffffffe6;
+    --container: #f6f5fa;
+    --line: #d9d6e3;
+    --divider: #18152414;
+    --card: #ffffffcc;
+    --pink: #6d3ee6;
+    --sec: #6d3ee6;
+    --sec-shine: #b597ff;
+    --sec-soft: #6d3ee614;
+    --dot: #2f9e44;
+    --white: #1b1824;
+    --white-icon: #5a566a;
+    --white-icon-tr: #1b18241a;
+    --strong: #000000;
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--white);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   * {
