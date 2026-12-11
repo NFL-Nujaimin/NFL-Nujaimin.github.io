@@ -182,11 +182,25 @@ export const education = [
 
 export const awards = [
   {
+    title: "MEXT Scholarship (Japanese Government Scholarship)",
+    org: "Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan",
+    date: "Mar 2026",
+    description:
+      "Awarded the fully funded Japanese Government (Monbukagakusho) Scholarship to pursue a Master's degree in Information Sciences at Tohoku University. I was one of 33 Malaysian recipients in the 2026 cohort, chosen through a competitive selection process. The scholarship covers tuition and a monthly stipend for the full study period.",
+  },
+  {
     title: "Champion, ImagineHack 2024",
     org: "Taylor's University · Gen-AI for Global Goals",
     date: "Jun 2024",
     description:
-      "1st place with an AI-assisted project management system supporting UN Sustainable Development Goals 8, 9 and 12.",
+      "Achieved 1st place in the IMAGINEHACK 2024 hackathon, a competitive event focused on \"Gen-AI for Global Goals\" organized by Agents of Tech, Taylors University in collaboration with Deriv, Webby Group, Double Dot, MyStartup, MDEC, and Cradle. Collaborated with team members to develop the \"Project Management System with AI Assistance,\" an innovative solution that leverages AI for effective enterprise resource planning (ERP). ",
+  },
+  {
+    title: "Yayasan Bank Rakyat Scholarship",
+    org: "Yayasan Bank Rakyat",
+    date: "Jul 2020",
+    description:
+      "Awarded the fully funded scholarship to pursue a Foundation in Computer Science and a Bachelor's Degree in Computer Science (Software Engineering) at Universiti Tenaga Nasional (UNITEN). The scholarship covers tuition and a monthly stipend for the full study period.",
   },
 ];
 
