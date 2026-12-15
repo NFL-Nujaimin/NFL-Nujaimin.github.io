@@ -1,0 +1,129 @@
+---
+// CV preview window. Any link with `data-cv-preview` opens the PDF here first,
+// with Download and Open-in-new-tab buttons. Browsers that can't show PDFs inline
+// (most phones) just open the file in a new tab as before.
+import { profile } from "../data/profile";
+const fileName = profile.cv.split("/").pop();
+---
+
+<dialog id="cv-dialog" class="cv-dialog" aria-label="CV preview">
+  <div class="cv-panel">
+    <div class="cv-bar">
+      <p class="cv-title">{profile.name} · CV</p>
+      <div class="cv-actions">
+        <a href={profile.cv} download={fileName} class="cv-btn cv-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.5523 21.5523 21 21 21H3C2.44772 21 2 20.5523 2 20V12H4V19Z"></path></svg>
+          <span>Download</span>
+        </a>
+        <a href={profile.cv} target="_blank" rel="noopener" class="cv-btn" aria-label="Open in new tab">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true"><path d="M10 6V8H5V19H16V14H18V20C18 20.5523 17.5523 21 17 21H4C3.44772 21 3 20.5523 3 20V7C3 6.44772 3.44772 6 4 6H10ZM21 3V11H19L18.9999 6.413L11.2071 14.2071L9.79289 12.7929L17.5849 5H13V3H21Z"></path></svg>
+          <span class="hidden sm:inline">New tab</span>
+        </a>
+        <button type="button" class="cv-btn" data-cv-close aria-label="Close">✕</button>
+      </div>
+    </div>
+    <iframe id="cv-frame" title="CV preview" class="cv-frame"></iframe>
+  </div>
+</dialog>
+
+<style>
+  .cv-dialog {
+    width: min(960px, 94vw);
+    height: 92vh;
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--white-icon-tr);
+    border-radius: 1.25rem;
+    background: var(--background);
+    color: var(--white);
+    overflow: hidden;
+  }
+  .cv-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(4px);
+  }
+  .cv-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .cv-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--white-icon-tr);
+  }
+  .cv-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cv-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.5rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--white-icon-tr);
+    border-radius: 0.75rem;
+    background: var(--card);
+    color: var(--white-icon);
+    font-size: 0.9rem;
+    transition: color 0.2s, background-color 0.2s;
+  }
+  .cv-btn:hover {
+    color: var(--strong);
+    background: var(--white-icon-tr);
+  }
+  .cv-primary {
+    background: var(--sec);
+    border-color: var(--sec);
+    color: #fff;
+  }
+  .cv-primary:hover {
+    color: #fff;
+    background: var(--sec);
+    opacity: 0.9;
+  }
+  .cv-frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #525659;
+  }
+</style>
+
+<script>
+  const dlg = document.getElementById("cv-dialog") as HTMLDialogElement | null;
+  const frame = document.getElementById("cv-frame") as HTMLIFrameElement | null;
+  // Only preview where the browser can show PDFs inline; otherwise keep the normal link.
+  const canPreview = !!dlg && (navigator as any).pdfViewerEnabled !== false;
+
+  document.querySelectorAll<HTMLAnchorElement>("a[data-cv-preview]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      if (!canPreview || !dlg || !frame) return;
+      e.preventDefault();
+      if (!frame.src) frame.src = `${link.getAttribute("href")}#view=FitH`;
+      dlg.showModal();
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  dlg?.querySelector("[data-cv-close]")?.addEventListener("click", () => dlg.close());
+  dlg?.addEventListener("click", (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+  dlg?.addEventListener("close", () => {
+    document.body.style.overflow = "";
+  });
+</script>

@@ -46,7 +46,7 @@ const navItems: NavItem[] = [
   >
     <div class="container mx-auto flex justify-center items-center p-3">
       <ul
-        class="flex w-full justify-between md:space-x-6 md:justify-center md:gap-8 gap-0.5"
+        class="flex w-full justify-between md:justify-center md:gap-10 gap-0.5"
       >
         {
           navItems.map((item) => (
@@ -193,8 +193,14 @@ const navItems: NavItem[] = [
       const scrollProgress = Math.min(window.scrollY / maxScroll, 1);
       const easeProgress = 1 - Math.pow(1 - scrollProgress, 4);
 
-      const minWidth = 680;
+      // Never shrink narrower than the menu items need.
+      const list = nav?.querySelector("ul");
+      const needed = list
+        ? Array.from(list.children).reduce((w, li) => w + (li as HTMLElement).offsetWidth, 0) +
+          40 * (list.children.length - 1) + 80
+        : 680;
       const maxWidth = window.innerWidth * 0.8;
+      const minWidth = Math.min(Math.max(680, needed), maxWidth);
       const currentWidth = maxWidth - (maxWidth - minWidth) * easeProgress;
 
       if (window.innerWidth >= 768) {
@@ -231,30 +237,38 @@ const navItems: NavItem[] = [
     });
   });
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const sections = document.querySelectorAll("section[id]");
-    const navLinks = document.querySelectorAll("nav a[href^='#']");
-    const observerOptions = { rootMargin: "-45% 0px -50% 0px", threshold: 0 };
+  // Highlight the menu item for the section currently being read.
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("nav a[href^='#']"));
+  const linkedSections = navLinks
+    .map((link) => document.getElementById(link.getAttribute("href")!.substring(1)))
+    .filter((el): el is HTMLElement => !!el)
+    .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+  let spyRaf: number | null = null;
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((link) => link.classList.remove("active"));
-          const id = entry.target.getAttribute("id");
-          const activeLink = document.querySelector(`nav a[href="#${id}"]`);
-          if (activeLink) {
-            activeLink.classList.add("active");
-          }
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      observerCallback,
-      observerOptions
+  function updateActive() {
+    spyRaf = null;
+    const line = window.innerHeight * 0.35;
+    let current = linkedSections[0];
+    for (const section of linkedSections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = linkedSections[linkedSections.length - 1];
+    }
+    navLinks.forEach((link) =>
+      link.classList.toggle("active", link.getAttribute("href") === `#${current?.id}`)
     );
-    sections.forEach((section) => observer.observe(section));
-  });
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!spyRaf) spyRaf = requestAnimationFrame(updateActive);
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", updateActive);
+  updateActive();
 </script>
 
 <style>
