@@ -165,18 +165,63 @@ export const projects: Project[] = [
   }
 ];
 
-export const education = [
+// Education timeline, oldest first. `current: true` marks where you are now.
+// `results` show as small badges; `detail` is an optional extra line.
+export interface Study {
+  stage: string;
+  title: string;
+  school: string;
+  dates: string;
+  results?: string[];
+  detail?: string;
+  current?: boolean;
+}
+
+export const education: Study[] = [
   {
-    school: "Tohoku University (東北大学)",
-    degree: "Master of Information Sciences",
-    detail: "Graduate School of Information Sciences · MEXT Scholarship",
-    dates: "Oct 2026 - Sep 2028 (expected)",
+    stage: "Primary",
+    title: "Primary School",
+    school: "Sekolah Kebangsaan Sultan Sulaiman 1",
+    dates: "Graduated 2014",
+    results: ["UPSR: 5A"],
   },
   {
+    stage: "Lower Secondary",
+    title: "Junior High School",
+    school: "Sekolah Menengah Imtiaz Yayasan Terengganu Kuala Nerus",
+    dates: "Graduated 2017",
+    results: ["PT3: 13A"],
+  },
+  {
+    stage: "Upper Secondary",
+    title: "High School (Pure Science)",
+    school: "Sekolah Menengah Imtiaz Yayasan Terengganu Besut",
+    dates: "Graduated 2019",
+    results: ["SPM: 11A"],
+    detail: "Subjects included Physics, Chemistry, Biology and Additional Mathematics.",
+  },
+  {
+    stage: "Foundation",
+    title: "Foundation in Computer Science",
     school: "Universiti Tenaga Nasional (UNITEN)",
-    degree: "Bachelor of Computer Science (Software Engineering) (Hons)",
-    detail: "CGPA 3.83 · Dean's List · Specialisation in Software Engineering and Data Science",
+    dates: "2020 - 2021",
+    results: ["CGPA 3.92"],
+  },
+  {
+    stage: "Bachelor's",
+    title: "Bachelor of Computer Science (Software Engineering) (Hons)",
+    school: "Universiti Tenaga Nasional (UNITEN)",
     dates: "2021 - 2024",
+    results: ["CGPA 3.83"],
+    detail: "Specialisation in Software Engineering and Data Science.",
+  },
+  {
+    stage: "Master's",
+    title: "Master of Information Sciences",
+    school: "Tohoku University (東北大学)",
+    dates: "Oct 2026 - Sep 2028 (expected)",
+    detail: "Graduate School of Information Sciences · Professor Kuribayashi's Information Security Lab",
+    current: true,
   },
 ];
 
