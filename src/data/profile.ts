@@ -123,13 +123,21 @@ export const experience: Job[] = [
 export interface Project {
   title: string;
   description: string;
-  image: string;
+  image?: string; // not shown any more; optional
   status: string;
   link?: string;
   demo?: string;
 }
 
 export const projects: Project[] = [
+  {
+    title: "arXiv Paper Recommender",
+    description:
+      "Two-stage recommender over all 3.28M arXiv papers: semantic and citation-graph retrieval, then a LightGBM ranker with plain-language reasons for each pick. nDCG@10 0.251, 7× semantic search alone, at 28 ms per request. Live demo runs in the browser.",
+    status: "Recommender Systems · Information Retrieval",
+    link: "https://github.com/NFL-Nujaimin/arxiv-recommender",
+    demo: "https://nfl-nujaimin.github.io/arxiv-recommender/",
+  },
   {
     title: "Explainable Pneumonia Classifier",
     description:
@@ -155,14 +163,6 @@ export const projects: Project[] = [
     status: "Machine Learning",
     link: "https://github.com/NFL-Nujaimin/Forecasting-using-Machine-Learning-Algorithm",
   },
-  {
-    title: "Review Sentiment Analysis",
-    description:
-      "Scraped thousands of Google reviews with Selenium and classified sentiment with TextBlob and VADER, reported in Power BI.",
-    image: "/projects/sentiment.svg",
-    status: "NLP",
-    link: "https://github.com/NFL-Nujaimin/Sentiment-Analysis-of-IOI-Restaurant-Review",
-  }
 ];
 
 // Education timeline, oldest first. `current: true` marks where you are now.
