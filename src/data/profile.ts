@@ -156,6 +156,13 @@ export const projects: Project[] = [
     link: "https://github.com/NFL-Nujaimin/federated-learning-medmnist",
   },
   {
+    title: "ClinicConnect",
+    description:
+      "Final-year project: a patient app and a clinic web system for private clinics in Malaysia, covering bookings, queues, consultations, prescriptions and billing. Security rules control access to medical records, and transactions prevent double bookings.",
+    status: "Full-Stack · Healthcare",
+    link: "https://github.com/NFL-Nujaimin/clinicconnect",
+  },
+  {
     title: "Ridership Forecasting",
     description:
       "Linear regression and neural network models forecasting Klang Valley rail ridership (Rapid KL lines) from Malaysian open data.",
